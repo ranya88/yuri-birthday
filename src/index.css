@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;600;700;800&family=Dancing+Script:wght@700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue-deep: #0d1b3e;
+  --blue-dark: #102057;
+  --blue-mid: #1a3a8f;
+  --blue-bright: #2563eb;
+  --blue-light: #60a5fa;
+  --blue-glow: #93c5fd;
+  --blue-pale: #dbeafe;
+  --accent-pink: #f472b6;
+  --accent-gold: #fbbf24;
+  --accent-lavender: #a78bfa;
+  --white: #ffffff;
+  --text-soft: #e2e8f0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--blue-deep);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--blue-deep); }
+::-webkit-scrollbar-thumb { background: var(--blue-mid); border-radius: 3px; }
+
+/* Floating stars background */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--blue-glow);
+  animation: twinkle var(--dur, 3s) infinite ease-in-out;
+  opacity: 0;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 0.7; transform: scale(1); }
+}
+
+/* Pages wrapper */
+.page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  z-index: 1;
+}

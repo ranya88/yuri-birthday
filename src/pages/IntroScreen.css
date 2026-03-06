@@ -1,0 +1,80 @@
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #102057 0%, #0d1b3e 60%, #060e24 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.intro-paws-area {
+    position: absolute;
+    inset: 0;
+}
+
+.paw-print {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transform-origin: center;
+}
+
+.paw-main-pad {
+    width: 30px;
+    height: 26px;
+    background: rgba(147, 197, 253, 0.55);
+    border-radius: 50% 50% 55% 55%;
+    border: 2px solid rgba(147, 197, 253, 0.9);
+    box-shadow: 0 0 12px rgba(147, 197, 253, 0.6), inset 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+.paw-toes {
+    display: flex;
+    gap: 3px;
+    margin-top: -2px;
+}
+
+.paw-toe {
+    width: 10px;
+    height: 10px;
+    background: rgba(147, 197, 253, 0.55);
+    border-radius: 50%;
+    border: 2px solid rgba(147, 197, 253, 0.9);
+    box-shadow: 0 0 8px rgba(147, 197, 253, 0.5);
+}
+
+.intro-text {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(147, 197, 253, 0.85);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+.intro-emoji {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 8px;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}

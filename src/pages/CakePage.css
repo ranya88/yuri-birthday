@@ -1,0 +1,322 @@
+.cake-page {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1a3a8f 0%, #0d1b3e 60%, #060e24 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px 70px;
+    gap: 30px;
+}
+
+/* ---- Header ---- */
+.cake-header {
+    text-align: center;
+}
+
+.cake-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    color: #fff;
+    text-shadow: 0 0 30px rgba(96, 165, 250, 0.6);
+    margin-bottom: 10px;
+}
+
+.cake-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: #93c5fd;
+    opacity: 0.9;
+}
+
+/* ---- Cake Scene ---- */
+.cake-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding: 20px;
+    user-select: none;
+}
+
+/* ---- Candle ---- */
+.candle-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.candle-stick {
+    width: 22px;
+    height: 70px;
+    background: linear-gradient(135deg, #bfdbfe, #93c5fd, #60a5fa);
+    border-radius: 4px 4px 3px 3px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(147, 197, 253, 0.4);
+}
+
+.candle-stripes {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent 8px,
+            rgba(255, 255, 255, 0.3) 8px,
+            rgba(255, 255, 255, 0.3) 10px);
+}
+
+.candle-flame-wrapper {
+    position: absolute;
+    top: -46px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 50px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.flame-outer {
+    position: absolute;
+    width: 26px;
+    height: 44px;
+    background: radial-gradient(ellipse at bottom, #fbbf24 0%, #f97316 40%, transparent 100%);
+    border-radius: 50% 50% 30% 30%;
+    bottom: 0;
+    animation: flicker 0.6s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+.flame-inner {
+    position: absolute;
+    width: 14px;
+    height: 26px;
+    background: radial-gradient(ellipse at bottom, #fff7ed 0%, #fde68a 60%, transparent 100%);
+    border-radius: 50% 50% 30% 30%;
+    bottom: 0;
+    animation: flicker-inner 0.5s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+.flame-glow {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.4) 0%, transparent 70%);
+    bottom: -10px;
+    border-radius: 50%;
+    animation: glow-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+    0% {
+        transform: scaleX(1) scaleY(1) rotate(-2deg);
+    }
+
+    100% {
+        transform: scaleX(0.92) scaleY(1.07) rotate(2deg);
+    }
+}
+
+@keyframes flicker-inner {
+    0% {
+        transform: scaleX(1) scaleY(1) rotate(-1deg);
+    }
+
+    100% {
+        transform: scaleX(1.05) scaleY(0.95) rotate(1deg);
+    }
+}
+
+@keyframes glow-pulse {
+    0% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.candle-smoke {
+    position: absolute;
+    top: -56px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 30px;
+    background: linear-gradient(to top, rgba(200, 200, 200, 0.6), transparent);
+    border-radius: 50%;
+    filter: blur(3px);
+}
+
+/* ---- Cake body ---- */
+.cake {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+.cake-top-layer {
+    width: 220px;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+    border-radius: 16px 16px 0 0;
+    height: 70px;
+    position: relative;
+    overflow: visible;
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.2);
+}
+
+.frosting-drips {
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px;
+}
+
+.drip {
+    width: 18px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 0 0 50% 50%;
+    animation: drip-wobble 2s ease-in-out infinite alternate;
+}
+
+@keyframes drip-wobble {
+    0% {
+        transform: scaleY(1);
+    }
+
+    100% {
+        transform: scaleY(1.06);
+    }
+}
+
+.cake-decorations {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.9rem;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 4px;
+}
+
+.cake-middle-layer {
+    width: 260px;
+    height: 60px;
+    background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.1), 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.cake-bottom-layer {
+    width: 300px;
+    height: 65px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    border-radius: 0 0 8px 8px;
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.1), 0 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cake-plate {
+    width: 340px;
+    height: 18px;
+    background: linear-gradient(to bottom, #334155, #1e293b);
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    margin-top: 4px;
+}
+
+.click-hint-cake {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: rgba(147, 197, 253, 0.7);
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* ---- Wish Message ---- */
+.wish-message {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 24px;
+    padding: 36px 40px;
+    max-width: 540px;
+    width: 90%;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(37, 99, 235, 0.2);
+}
+
+.wish-emoji {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    animation: bounce-wish 1s ease-in-out infinite alternate;
+    display: block;
+}
+
+@keyframes bounce-wish {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+.wish-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: #93c5fd;
+    text-shadow: 0 0 20px rgba(147, 197, 253, 0.5);
+    margin-bottom: 14px;
+}
+
+.wish-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(226, 232, 240, 0.85);
+    margin-bottom: 20px;
+}
+
+.wish-paw {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: #60a5fa;
+    opacity: 0.9;
+}
+
+.nav-btn-ghost {
+    background: transparent;
+    color: rgba(147, 197, 253, 0.7);
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    border-radius: 50px;
+    padding: 10px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-btn-ghost:hover {
+    color: #93c5fd;
+    border-color: rgba(147, 197, 253, 0.6);
+}
